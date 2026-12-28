@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>TripleEye</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0E">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="symbole/app-192.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="symbole/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="TripleEye">
+<style>
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: radial-gradient(90% 70% at 50% 0, #2A1A10, #0B0B0E 70%); color: #F4F2EE; font: 17px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif; }
+main { width: min(380px, 100%); display: grid; gap: 16px; text-align: center; }
+img { width: 84px; height: 84px; margin: 0 auto; border-radius: 20px; }
+h1 { font-size: 32px; letter-spacing: -.03em; }
+p { color: #B9B5BD; }
+form { display: grid; gap: 12px; }
+input, button { font: inherit; width: 100%; height: 58px; border-radius: 14px; border: 0; }
+input { background: #1C1B21; color: inherit; text-align: center; font-size: 22px; letter-spacing: .08em; text-transform: uppercase; outline: 1px solid #3A3840; }
+input:focus-visible { outline: 3px solid #F08A4B; }
+button { background: #F08A4B; color: #1E0E04; font-weight: 750; font-size: 19px; }
+button:disabled { opacity: .55; }
+#sagt { min-height: 1.45em; color: #FFB48A; }
+small { color: #8D8992; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="symbole/app-192.png" alt="">
+  <h1>TripleEye</h1>
+  <form id="tor"><label for="code"><p>Gib deinen App-Code ein.</p></label>
+    <input id="code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX">
+    <button>Öffnen</button></form>
+  <p id="sagt" role="status"></p>
+  <small>Private App. Based on Darts S.A.M by Sam Cramphorn, modified, AGPL-3.0. Der Quelltext gehört zur App und ist nach dem Öffnen einsehbar.</small>
+</main>
+<noscript>TripleEye braucht JavaScript.</noscript>
+<script type="module" src="tor.js"></script>
+</body>
+</html>

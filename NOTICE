@@ -1,0 +1,149 @@
+Darts S.A.M
+Copyright (C) 2026 Sam Cramphorn
+https://github.com/SamCramphorn/darts-sam
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, version 3 (see LICENSE).
+
+Additional terms under section 7 of the licence:
+
+  (b) Anyone who conveys this program or a work based on it, or offers it to
+      users over a network, must keep this notice and show the attribution
+      "Based on Darts S.A.M by Sam Cramphorn" in the program's about or
+      settings screen and in its documentation.
+
+  (c) Modified versions must be marked as changed from the original, and must
+      not be called "Darts S.A.M" or suggest they are the official app.
+
+  (e) This licence grants no rights to the "Darts S.A.M" name or the
+      dartssam.co.uk domain.
+
+Third-party public-domain audio (web/audio/):
+  pub.mp3, pub-cafe.mp3, pub-lively.mp3, pub-crowd.mp3, cheer.mp3, cheer-2.mp3,
+  cough.mp3 and cough-3.mp3 are trimmed from Public Domain recordings hosted on
+  Wikimedia Commons (PDSounds.org: Restaurant_ambience.ogg,
+  Drunk_german_neighbors_party_02.ogg, Slow_starting_applause.ogg, Applause_ii.ogg,
+  Cough_1.ogg, Short_coughs.ogg; and Cafe_ambiance.ogg).
+  Added 2026-11-26; cheer-2.mp3 and cough.mp3 re-cut and cough-3.mp3 added
+  2026-12-02. Licence: Public Domain (no conditions). Source:
+  https://commons.wikimedia.org (the file names above).
+
+Third-party CC0 audio (web/audio/), trimmed and level-matched; fetched 2026-12-02.
+Licence: CC0 1.0 (public domain dedication, no conditions).
+  dart-1.mp3, dart-2.mp3, dart-3.mp3: https://freesound.org/s/792080/ by Ultra-Edward
+  bust.mp3: https://freesound.org/s/870630/ ("Group Groan 1") by CHallSmith
+  ton180.mp3: https://freesound.org/s/130568/ ("RoaringCrowd") by benfree
+  win.mp3: https://freesound.org/s/397434/ ("Crowd Cheer") by FoolBoyMedia
+  cheer-3.mp3: https://freesound.org/s/267249/ ("Crowd Cheer 1") by BerlinGameScene
+  cough-2.mp3: https://commons.wikimedia.org/wiki/File:Woman_coughing_three_times.wav
+    by Ashe Kirk
+
+Generated speech (web/audio/banter/), made with tools/gen_banter_audio.py.
+Licences checked 2026-12-02. One voice per accent pack (web/audio/banter/<pack>/);
+each line is turned into phonemes by espeak-ng (in the program that runs the
+voice) and lightly respelt for the accent.
+  english: voice bm_george, Kokoro-82M. Licence: Apache-2.0.
+  american: voice am_michael, Kokoro-82M. Licence: Apache-2.0.
+  french: voice ff_siwis, Kokoro-82M. Licence: Apache-2.0; the voice comes from
+    the SIWIS French speech corpus, licence CC BY 4.0.
+  spanish: voice em_alex, Kokoro-82M. Licence: Apache-2.0.
+  japanese: voice jm_kumo, Kokoro-82M. Licence: Apache-2.0; the voice is CC BY
+    3.0, attributed to the "kumonoito" text from the Koniwa project.
+  central_european: Piper voice de_DE thorsten (medium). Licence: CC0, from its
+    dataset Thorsten-Voice by Thorsten Müller.
+    https://github.com/thorstenMueller/Thorsten-Voice
+    https://huggingface.co/rhasspy/piper-voices (de/de_DE/thorsten/medium/MODEL_CARD)
+  eastern_european: Piper voice pl_PL gosia (medium). Licence: CC0, from its
+    dataset https://github.com/OHF-Voice/voice-datasets. It is fine-tuned from
+    a voice trained on Hi-Fi TTS reader 92 (Cori Samuel), licence CC BY 4.0:
+    Bakhturina, Lavrukhin, Ginsburg and Zhang, "Hi-Fi Multi-Speaker English TTS
+    Dataset", 2021, https://www.openslr.org/109/
+    https://huggingface.co/rhasspy/piper-voices (pl/pl_PL/gosia/medium/MODEL_CARD)
+  Kokoro-82M by hexgrad, the speech model. Licence: Apache-2.0.
+    https://huggingface.co/hexgrad/Kokoro-82M
+    https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md
+    Its training data includes two Creative Commons Attribution sets:
+    Koniwa "tnc" (CC BY 3.0) and SIWIS (CC BY 4.0).
+  kokoro-onnx by thewh1teagle, the program that runs Kokoro. Licence: MIT.
+    https://github.com/thewh1teagle/kokoro-onnx
+  Piper (piper-tts), the program that runs the Piper voices. Licence:
+    GPL-3.0-or-later; it only makes the clips and is not part of the app. The
+    voices carry their datasets' licences above. https://github.com/OHF-Voice/piper1-gpl
+
+Third-party 3D engine (web/arcade/vendor/):
+  Three.js r168 (three.module.min.js + GLTFLoader, SkeletonUtils, EffectComposer,
+  UnrealBloomPass, OutputPass and supporting shaders): https://threejs.org
+  Licence: MIT. Added 2026-12-04 for Arcade Mode GPU 3D rendering.
+  meshopt_decoder.module.js (meshoptimizer by Arseny Kapoulkine, from Three.js r168):
+  https://github.com/zeux/meshoptimizer
+  Licence: MIT. Added 2026-12-04 for Meshopt-compressed .glb model decoding.
+
+Third-party CC0 arcade audio (web/arcade/audio/), fetched 2026-12-04 from OpenGameArt.org.
+Licence: CC0 1.0 (public domain dedication, no conditions).
+  bgm-horror.mp3: https://opengameart.org/content/ambient-horror-track-01
+  zombie-1.mp3 .. zombie-4.mp3: https://opengameart.org/content/undead-moans
+  zombie-pain.mp3: https://opengameart.org/content/zombie-pain
+  boss-roar.mp3: https://opengameart.org/content/zombie-moans (by Darsycho)
+  shot.mp3: https://opengameart.org/content/gunshot-sound-effect
+  explosion.mp3: https://opengameart.org/content/chunky-explosion (by Joth)
+  breach.mp3: https://opengameart.org/content/dull-explosion (by qubodup)
+
+Third-party CC0 3D models (web/arcade/models/), fetched and Meshopt-optimised 2026-12-04.
+Licence: CC0 1.0 (public domain dedication, no conditions).
+  walker.glb, runner.glb, tank.glb, looter.glb: Quaternius "Zombie Apocalypse Kit"
+    (Zombie_Basic, Zombie_Ribcage, Zombie_Chubby, Zombie_Arm) — https://quaternius.com/packs/zombieapocalypsekit.html
+  boss.glb, undead/boss.glb: Quaternius "Ultimate Monsters"
+    (Demon, Orc_Skull) — https://quaternius.com/packs/ultimatemonsters.html
+  undead/walker.glb, undead/runner.glb, undead/tank.glb, undead/looter.glb:
+    Kay Lousberg "KayKit Character Pack: Skeletons 1.0"
+    (Skeleton_Minion, Skeleton_Rogue, Skeleton_Warrior, Skeleton_Mage) —
+    https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0
+  mini/walker.glb, mini/runner.glb, mini/tank.glb, mini/looter.glb, mini/boss.glb:
+    Kenney Mini Characters (CC0 1.0, via realm-cc0-library) —
+    https://huggingface.co/datasets/XXIautomate/realm-cc0-library
+
+Third-party CC BY 4.0 3D models (web/arcade/models/realistic-v2/), WebP-optimised 2026-12-04.
+Licence: Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/).
+  realistic-v2/walker.glb: "Zombie" by pxltiger
+    https://sketchfab.com/3d-models/zombie-73ef58af341e46afba1da53366ed79cf
+  realistic-v2/runner.glb: "Possessed undead" by giantSwing
+    https://sketchfab.com/3d-models/possessed-undead-7394bdf26d664810b42b83153411cf74
+  realistic-v2/tank.glb: "Cursed Undead Soldier Rig" by DM-913 (SuperKapoo913)
+    https://sketchfab.com/3d-models/cursed-undead-soldier-rig-b2e39de76b834d978adee5716aec814d
+  realistic-v2/looter.glb: "Zombie Walk Test" by OSCAR CREATIVO (oscar_creativo)
+    https://sketchfab.com/3d-models/zombie-walk-test-165fd9342c364216bfdd8c2f1102223c
+  realistic-v2/boss.glb: "zombie monster slasher necromorph" by wojciechmiedziocha
+    https://sketchfab.com/3d-models/zombie-monster-slasher-necromorph-d2f9be4f379a410f8c88745921bde6a0
+
+Generated caller speech (web/audio/caller/british/), made with tools/gen_caller_audio.py
+on 2026-12-04. Synthetic voice designed and rendered offline with Qwen3-TTS (no real
+person's voice cloned).
+  Qwen3-TTS-12Hz-1.7B-VoiceDesign and Qwen3-TTS-12Hz-1.7B-Base by Qwen (Alibaba Cloud).
+    Licence: Apache-2.0.
+    https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign
+    https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base
+    https://github.com/QwenLM/Qwen3-TTS
+
+Third-party country flags (web/flags/): flag-icons 7.9.0 by Panayiotis Lipiridis.
+  SVG flags and CSS: https://github.com/lipis/flag-icons
+  Licence: MIT; see web/flags/LICENSE.flag-icons.
+
+------------------------------------------------------------------------------
+TripleEye (app/, erkennung/): a modified version, changed since December 2026.
+Based on Darts S.A.M by Sam Cramphorn. Not the official app. Licence: AGPL-3.0-only.
+
+Third-party parts added by TripleEye:
+  opendarts (erkennung/fremd/opendarts/, 51 unchanged files) by Richie Lai.
+    https://github.com/richiela/opendarts  Licence: AGPL-3.0-or-later.
+  tips-v3 (erkennung/fremd/tips-v3/, unchanged model) by Marco Galeri, from treblewise.
+    https://github.com/Fre0Grella/treblewise  Licence: AGPL-3.0.
+  Archivo (app/schrift/). Licence: SIL Open Font License 1.1, see app/schrift/LICENSE-Archivo.txt.
+  Announcer recordings (app/stimme/): synthetic voices from the voice packs of darts-caller, https://github.com/Peschi90/darts-caller,
+    for private use on the owner's own devices only. No code of darts-caller is used.
+    They are NOT covered by the AGPL and are not part of this repository. The app runs without them.
+  Assembled into app/rechner/ by app/werkzeug/rechner.py, not kept in the repository:
+    Pyodide, https://pyodide.org  Licence: MPL-2.0. Contains CPython (PSF License).
+    NumPy, https://numpy.org  Licence: BSD-3-Clause.
+    OpenCV, https://opencv.org  Licence: Apache-2.0.
+    ONNX Runtime Web, https://onnxruntime.ai  Licence: MIT.
