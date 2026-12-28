@@ -139,6 +139,10 @@ Third-party parts added by TripleEye:
   tips-v3 (erkennung/fremd/tips-v3/, unchanged model) by Marco Galeri, from treblewise.
     https://github.com/Fre0Grella/treblewise  Licence: AGPL-3.0.
   Archivo (app/schrift/). Licence: SIL Open Font License 1.1, see app/schrift/LICENSE-Archivo.txt.
+  jsQR 1.4.0 (app/js/fremd/jsQR.js, unchanged) by Cosmo Wolfe.
+    https://github.com/cozmo/jsQR  Licence: Apache-2.0, see app/js/fremd/LICENSE-jsQR.txt.
+  qrcode-generator 2.0.4 (app/js/fremd/qrcode.mjs, unchanged) by Kazuhiko Arase.
+    https://github.com/kazuhikoarase/qrcode-generator  Licence: MIT, see the header of the file.
   Announcer recordings (app/stimme/): synthetic voices from the voice packs of darts-caller, https://github.com/Peschi90/darts-caller,
     for private use on the owner's own devices only. No code of darts-caller is used.
     They are NOT covered by the AGPL and are not part of this repository. The app runs without them.
