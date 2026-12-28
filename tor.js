@@ -23,11 +23,14 @@ async function auf(bytes) {
   for (let i = 0; i < 60 && (r.installing || r.waiting || !r.active); i++) await warte(150);
   const a = await frag(r.active ?? (await navigator.serviceWorker.ready).active, bytes);
   if (a?.fehler) throw Error(a.fehler);
-  // Laeuft es im Kreis, sagen warum, statt endlos neu zu laden
-  const n = +(sessionStorage.getItem('torzahl') ?? 0); if (n >= 3) { sessionStorage.removeItem('torzahl'); throw Error(`Die App geht nicht auf (${a ? a.grund || 'kein Grund bekannt' : 'keine Antwort'}). Schick bitte ein Foto davon.`); }
-  sessionStorage.setItem('torzahl', n + 1);
-  // Eine neue Adresse statt neu laden: Safari nimmt beim Neuladen sonst manchmal die alte Seite aus dem Zwischenspeicher
-  location.replace(`./?auf=${Date.now()}${location.hash}`);
+  // Laeuft es im Kreis (viermal in 25 Sekunden), sagen warum, statt endlos neu zu laden
+  const wann = JSON.parse(sessionStorage.getItem('torwann') ?? '[]').filter(x => x > Date.now() - 25000);
+  if (wann.length >= 4) { sessionStorage.removeItem('torwann'); throw Error(`Die App geht nicht auf (${a ? a.grund || 'kein Grund bekannt' : 'keine Antwort'}). Schick bitte ein Foto davon.`); }
+  sessionStorage.setItem('torwann', JSON.stringify([...wann, Date.now()]));
+  // Eine neue Adresse statt neu laden: Safari nimmt sonst manchmal diesen Eingang wieder aus dem Zwischenspeicher.
+  // Kommt etwas dazwischen, zum Beispiel ein Tipp auf einen Link, noch einmal
+  for (let i = 0; i < 5; i++) { location.replace(`./?auf=${Date.now()}${location.hash}`); await warte(3000); }
+  throw Error('Die App geht nicht auf. Schließ die Seite und öffne sie neu.');
 }
 const merke = async b => { await tu('readwrite', s => s.put(b, 'k2')); try { await (await caches.open('tripleeye-tor')).put('schluessel', new Response(b.slice(0))); } catch { /* der andere Speicher genuegt */ } };
 const geht = 'serviceWorker' in navigator && crypto.subtle && 'indexedDB' in window;
@@ -39,6 +42,6 @@ $('#tor').addEventListener('submit', async e => {
   $('button').disabled = true; sagt('Einen Moment …');
   try {
     const k = await schluessel(code).catch(f => { throw f.name === 'OperationError' ? Error('Der Code stimmt nicht.') : Error('Keine Verbindung. Versuch es gleich noch einmal.'); });
-    await merke(k); sessionStorage.removeItem('torzahl'); await auf(k);
+    await merke(k); sessionStorage.removeItem('torwann'); await auf(k);
   } catch (f) { sagt(f.message); $('button').disabled = false; }
 });
