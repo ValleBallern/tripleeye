@@ -138,6 +138,10 @@ Third-party parts added by TripleEye:
     https://github.com/richiela/opendarts  Licence: AGPL-3.0-or-later.
   tips-v3 (erkennung/fremd/tips-v3/, unchanged model) by Marco Galeri, from treblewise.
     https://github.com/Fre0Grella/treblewise  Licence: AGPL-3.0.
+  pfeil-v1 (erkennung/pfeil-v1.onnx): TripleEye's own model, trained with erkennung/lernen.py. Network layout and training targets
+    follow treblewise by Marco Galeri (AGPL-3.0). It starts from MobileNetV4 weights from timm (Apache-2.0) and learned from
+    our own rendered pictures and from the dartscribe dataset by Ercan Akyuerek, https://huggingface.co/datasets/geforcefan/dartscribe
+    (CC BY-SA 4.0; the pictures are not included). The model weights are shared under CC BY-SA 4.0.
   Archivo (app/schrift/). Licence: SIL Open Font License 1.1, see app/schrift/LICENSE-Archivo.txt.
   jsQR 1.4.0 (app/js/fremd/jsQR.js, unchanged) by Cosmo Wolfe.
     https://github.com/cozmo/jsQR  Licence: Apache-2.0, see app/js/fremd/LICENSE-jsQR.txt.
