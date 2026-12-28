@@ -3,10 +3,16 @@
 // dieses Programm daraus wieder die App. Es haelt sie auch vorraetig, damit sie ohne Netz aufgeht. Gespeicherte Spiele liegen woanders.
 const LAGER = 'tripleeye-zu-1', HIER = new URL('./', self.location).href;
 const TYP = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2', webmanifest: 'application/manifest+json', json: 'application/json', wasm: 'application/wasm', zip: 'application/zip', mp3: 'audio/mpeg', txt: 'text/plain; charset=utf-8' };
-let key = null, liste = null;
+let key = null, liste = null, grund = '';
 const laufend = new Map();
 
-const ausTor = () => new Promise(ok => { const a = indexedDB.open('tripleeye-tor', 1); a.onupgradeneeded = () => a.result.createObjectStore('s'); a.onerror = () => ok(null); a.onsuccess = () => { const d = a.result; try { const g = d.transaction('s').objectStore('s').get('k'); g.onsuccess = () => { ok(g.result ?? null); d.close(); }; g.onerror = () => { ok(null); d.close(); }; } catch { ok(null); d.close(); } }; });
+// k2: der Schluessel als Bytes. k: frueher als CryptoKey, den liest Safari hier nicht ueberall
+const ausSpeicher = () => new Promise(ok => { const a = indexedDB.open('tripleeye-tor', 1); a.onupgradeneeded = () => a.result.createObjectStore('s'); a.onerror = () => ok(null); a.onsuccess = () => { const d = a.result; try { const s = d.transaction('s').objectStore('s'), neu = s.get('k2'), alt = s.get('k'); alt.onsuccess = () => { ok(neu.result ?? alt.result ?? null); d.close(); }; alt.onerror = () => { ok(neu.result ?? null); d.close(); }; } catch { ok(null); d.close(); } }; });
+const nimm = async b => (b instanceof ArrayBuffer ? crypto.subtle.importKey('raw', b, 'AES-GCM', false, ['decrypt']) : b);
+async function ausTor() {
+  const a = await ausSpeicher().catch(() => null); if (a) return nimm(a);
+  const c = await caches.open('tripleeye-tor').then(l => l.match(`${HIER}schluessel`)).catch(() => null); return c ? nimm(await c.arrayBuffer()) : null;
+}
 const auf = async b => crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, key, b.slice(12));
 const lies = async r => JSON.parse(new TextDecoder().decode(await auf(await r.arrayBuffer())));
 
@@ -50,9 +56,12 @@ self.addEventListener('fetch', e => {
   if (q.method !== 'GET' || !q.url.startsWith(HIER) || q.url.startsWith(`${HIER}d/`)) return;
   e.respondWith(antwort(q).catch(async f => {
     if (q.mode !== 'navigate') throw f;
+    grund = String(f?.message ?? f);
     return fetch(q).catch(() => new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>TripleEye</title><body style="background:#0B0B0E;color:#F4F2EE;font:18px sans-serif;padding:40px"><h1>Keine Verbindung</h1><p>Geh einmal ins Internet und lade neu. Deine Spiele sind noch da.</p><p id="grund" style="color:#888">${String(f).slice(0, 200).replaceAll('<', '&lt;')}</p>`, { status: 503, headers: { 'content-type': TYP.html } }));
   }));
 });
+// Das Tor gibt den Schluessel direkt her und erfaehrt, ob er passt und woran es zuletzt lag
+self.addEventListener('message', e => { if (e.data?.tu === 'schluessel') e.waitUntil((async () => { try { key = await nimm(e.data.bytes); await neueste(); e.ports[0].postMessage({ ok: true, grund }); } catch (f) { key = null; e.ports[0].postMessage({ fehler: String(f?.message || f?.name || f) }); } })()); });
 self.addEventListener('message', e => { if (e.data?.tu === 'gleiche') e.waitUntil(gleiche(!!e.data.alles).then(erg => e.source?.postMessage({ offline: erg }), f => e.source?.postMessage({ offline: { fehler: String(f.message ?? f) } }))); });
 
 function gleiche(alles) { return laufend.get(alles) ?? (() => { const p = hole(alles).finally(() => laufend.delete(alles)); laufend.set(alles, p); return p; })(); }
