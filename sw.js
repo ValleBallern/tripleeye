@@ -38,7 +38,7 @@ async function antwort(q) {
   if (seite || !liste) await neueste();
   const weg = seite ? 'index.html' : decodeURIComponent(q.url.split(/[?#]/)[0].slice(HIER.length)), name = liste.dateien[weg];
   if (!name) return fetch(q).catch(() => new Response('', { status: 404 }));
-  const k = { 'content-type': TYP[weg.split('.').pop()] ?? 'application/octet-stream', 'x-content-type-options': 'nosniff', 'cache-control': 'no-store' };
+  const k = { 'content-type': TYP[weg.split('.').pop()] ?? 'application/octet-stream', 'x-content-type-options': 'nosniff', 'cache-control': /\.(webp|png|svg|woff2)$/.test(weg) ? 'max-age=600' : 'no-store' };
   const b = await stueck(weg, name);
   return new Response(name.startsWith('o-') ? b : await auf(b), { headers: k });
 }
