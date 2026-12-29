@@ -4,6 +4,7 @@
 const LAGER = 'tripleeye-zu-1', HIER = new URL('./', self.location).href;
 const TYP = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2', webmanifest: 'application/manifest+json', json: 'application/json', wasm: 'application/wasm', zip: 'application/zip', mp3: 'audio/mpeg', txt: 'text/plain; charset=utf-8' };
 let key = null, liste = null, grund = '';
+const roh = new WeakMap(); // zu jeder gelesenen Liste genau die Bytes, aus denen sie kommt. Abgelegt wird nur dieses Paar
 const laufend = new Map();
 
 // k2: der Schluessel als Bytes. k: frueher als CryptoKey, den liest Safari hier nicht ueberall
@@ -19,7 +20,7 @@ const lies = async r => JSON.parse(new TextDecoder().decode(await auf(await r.ar
 // Immer zuerst die neueste Liste, nach vier Sekunden ohne Antwort die gespeicherte
 async function neueste() {
   const u = `${HIER}d/liste`, lager = await caches.open(LAGER), alt = await lager.match(u);
-  const netz = fetch(u, { cache: 'no-store' }).then(async r => { if (!r.ok) throw Error('Liste fehlt'); const k = r.clone(), l = await lies(r); await lager.put(u, k); return l; });
+  const netz = fetch(u, { cache: 'no-store' }).then(async r => { if (!r.ok) throw Error('Liste fehlt'); const c = r.clone(), l = await lies(r); if (!alt) await lager.put(u, c.clone()); roh.set(l, c); return l; }); // sonst gilt sie ohne Netz erst, wenn alles da ist: hole()
   if (!alt) return (liste = await netz);
   let uhr; const spaet = new Promise((_, f) => { uhr = setTimeout(() => f(Error('zu langsam')), 4000); });
   try { liste = await Promise.race([netz, spaet]); } catch { netz.catch(() => {}); liste = await lies(alt); } finally { clearTimeout(uhr); }
@@ -69,7 +70,8 @@ async function hole(alles) {
   key ??= await ausTor(); if (!key) throw Error('Erst den Code eingeben');
   const l = await neueste(), grund = Object.entries(l.dateien).filter(([w]) => alles || !w.startsWith('rechner/'));
   for (let i = 0; i < grund.length; i += 6) await Promise.all(grund.slice(i, i + 6).map(([w, n]) => stueck(w, n)));
-  const lager = await caches.open(LAGER), gibt = new Set(Object.values(l.dateien).map(n => `${HIER}d/${n}`));
+  const lager = await caches.open(LAGER); if (roh.has(l)) await lager.put(`${HIER}d/liste`, roh.get(l).clone());
+  const gibt = new Set(Object.values(l.dateien).map(n => `${HIER}d/${n}`));
   for (const q of await lager.keys()) if (q.url !== `${HIER}d/liste` && !gibt.has(q.url)) await lager.delete(q); // alte Fassungen
   const rechner = Object.entries(l.dateien).filter(([w]) => w.startsWith('rechner/'));
   return { dateien: grund.length, erkennung: (await Promise.all(rechner.map(([, n]) => lager.match(`${HIER}d/${n}`)))).every(Boolean) };
